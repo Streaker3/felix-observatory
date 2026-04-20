@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0e0c" />
+  <meta name="description" content="A daily almanac. Today's weather becomes a palette; the palette finds a painting; tonight's cosmos arrives as a postscript." />
+  <title>Observatory — Vol. 01</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,200..900,0..100,0..1&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='12' fill='%230f0e0c'/><circle cx='44' cy='26' r='4' fill='%23f2ede3'/></svg>" />
+</head>
+<body class="is-loading">
+
+  <!-- ───────── PRE-FLIGHT CURTAIN ───────── -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__row">
+      <span class="curtain__name">OBSERVATORY</span>
+      <span class="curtain__dot">·</span>
+      <span class="curtain__vol">VOL. 01</span>
+    </div>
+    <div class="curtain__big" aria-hidden="true">
+      <span data-letter>O</span><span data-letter>B</span><span data-letter>S</span><span data-letter>E</span><span data-letter>R</span><span data-letter>V</span><span data-letter>A</span><span data-letter>T</span><span data-letter>O</span><span data-letter>R</span><span data-letter>Y</span>
+    </div>
+    <div class="curtain__bar"><span class="curtain__bar-fill" id="curtain-bar"></span></div>
+    <div class="curtain__status" id="curtain-status">Calibrating instruments&hellip;</div>
+  </div>
+
+  <!-- ───────── MASTHEAD ───────── -->
+  <header class="masthead">
+    <div class="masthead__rail">
+      <span class="masthead__mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" /><circle cx="18" cy="9" r="2" /></svg>
+        <span>Observatory</span>
+      </span>
+      <nav class="masthead__nav">
+        <a href="#reading">The Reading</a>
+        <a href="#plate">Today&rsquo;s Plate</a>
+        <a href="#cosmos">The Cosmos</a>
+        <a href="#postscript">Postscript</a>
+      </nav>
+      <div class="masthead__meta">
+        <span id="meta-date">—</span>
+        <span class="dot">·</span>
+        <span id="meta-loc">somewhere</span>
+        <span class="dot">·</span>
+        <span class="masthead__clock" id="meta-clock">—</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────── HERO / COLOPHON OF THE DAY ───────── -->
+  <section class="hero">
+    <canvas class="hero__canvas" id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <div class="hero__rule"></div>
+
+    <div class="hero__grid">
+      <div class="hero__folio">
+        <span class="folio__num" data-split>01</span>
+        <span class="folio__cap">VOL.</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__line"><span class="reveal" style="--d:.05s">An</span> <span class="reveal" style="--d:.10s">almanac</span> <span class="reveal" style="--d:.15s">for</span></span>
+        <span class="hero__line"><span class="reveal" style="--d:.20s"><em>the&nbsp;sky</em></span> <span class="reveal" style="--d:.27s">above</span></span>
+        <span class="hero__line"><span class="reveal" style="--d:.32s">your</span> <span class="reveal" style="--d:.37s">window.</span></span>
+      </h1>
+
+      <aside class="hero__aside">
+        <p class="hero__lede">
+          Each visit is calibrated to where you stand. Today&rsquo;s weather
+          becomes a palette; the palette finds a painting; tonight&rsquo;s
+          cosmos arrives as a postscript. A small publication, rewritten by
+          the hour.
+        </p>
+        <ul class="hero__credits">
+          <li><span>Published</span><span id="published">—</span></li>
+          <li><span>Latitude</span><span id="cred-lat">—</span></li>
+          <li><span>Longitude</span><span id="cred-lon">—</span></li>
+          <li><span>Climate</span><span id="cred-climate">—</span></li>
+        </ul>
+      </aside>
+
+      <div class="hero__scroll">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Continue&nbsp;Reading</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── § 01 — THE READING ───────── -->
+  <section class="section reading" id="reading">
+    <header class="section__head">
+      <span class="section__num">§ 01</span>
+      <span class="section__rule"></span>
+      <span class="section__label">The Reading</span>
+      <span class="section__date" id="reading-date">—</span>
+    </header>
+
+    <div class="reading__grid">
+
+      <article class="reading__lead">
+        <p class="reading__kicker" id="reading-kicker">Now, where you are.</p>
+        <h2 class="reading__big">
+          <span class="big-num" id="big-temp">—</span><span class="big-unit">°C</span>
+        </h2>
+        <p class="reading__condition" id="reading-condition">Reading the air&hellip;</p>
+        <p class="reading__sub" id="reading-sub">An instrument is being lowered through the atmosphere above you.</p>
+      </article>
+
+      <dl class="reading__dials">
+        <div class="dial">
+          <dt>Sky</dt>
+          <dd><span id="d-sky">—</span><i>cloud cover</i></dd>
+          <div class="dial__bar"><span id="b-sky" style="width:0%"></span></div>
+        </div>
+        <div class="dial">
+          <dt>Air</dt>
+          <dd><span id="d-humidity">—</span><i>relative</i></dd>
+          <div class="dial__bar"><span id="b-humidity" style="width:0%"></span></div>
+        </div>
+        <div class="dial">
+          <dt>Wind</dt>
+          <dd><span id="d-wind">—</span><i>km/h <em id="d-wind-dir">—</em></i></dd>
+          <div class="dial__bar"><span id="b-wind" style="width:0%"></span></div>
+        </div>
+        <div class="dial">
+          <dt>Light</dt>
+          <dd><span id="d-light">—</span><i>UV index</i></dd>
+          <div class="dial__bar"><span id="b-light" style="width:0%"></span></div>
+        </div>
+      </dl>
+
+      <aside class="reading__hours">
+        <p class="reading__hourshead">The next twelve hours</p>
+        <div class="hours" id="hours" role="img" aria-label="Hourly temperature curve"></div>
+        <p class="reading__hoursfoot"><span id="hours-min">—</span> to <span id="hours-max">—</span> · sunrise <span id="sunrise">—</span> · sunset <span id="sunset">—</span></p>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ───────── § 02 — TODAY'S PLATE ───────── -->
+  <section class="section plate" id="plate">
+    <header class="section__head">
+      <span class="section__num">§ 02</span>
+      <span class="section__rule"></span>
+      <span class="section__label">Today&rsquo;s Plate</span>
+      <span class="section__date">From the Art Institute of Chicago</span>
+    </header>
+
+    <div class="plate__intro">
+      <p class="plate__matched">A painting matched to <em id="plate-mood">today&rsquo;s mood</em>:</p>
+    </div>
+
+    <figure class="plate__figure">
+      <div class="plate__frame">
+        <div class="plate__loader" id="plate-loader">
+          <span></span><span></span><span></span>
+        </div>
+        <img id="plate-img" alt="" />
+      </div>
+      <figcaption class="plate__caption">
+        <p class="plate__title" id="plate-title">—</p>
+        <p class="plate__by"><span id="plate-artist">—</span> · <span id="plate-date">—</span></p>
+        <p class="plate__credit" id="plate-credit">From the public collection of the Art Institute of Chicago.</p>
+        <a class="plate__link" id="plate-link" href="#" target="_blank" rel="noopener">View on artic.edu →</a>
+      </figcaption>
+    </figure>
+
+    <div class="plate__pull">
+      <span class="pull__quotemark">&ldquo;</span>
+      <p id="plate-pull">Painting catches the weather of a single afternoon and refuses to let it pass.</p>
+    </div>
+  </section>
+
+  <!-- ───────── § 03 — THE COSMOS ───────── -->
+  <section class="section cosmos" id="cosmos">
+    <header class="section__head">
+      <span class="section__num">§ 03</span>
+      <span class="section__rule"></span>
+      <span class="section__label">The Cosmos</span>
+      <span class="section__date" id="cosmos-date">—</span>
+    </header>
+
+    <div class="cosmos__grid">
+      <figure class="cosmos__figure">
+        <div class="cosmos__frame">
+          <div class="cosmos__loader" id="cosmos-loader"><span></span><span></span><span></span></div>
+          <img id="cosmos-img" alt="" />
+          <video id="cosmos-video" playsinline muted loop autoplay style="display:none"></video>
+        </div>
+      </figure>
+
+      <div class="cosmos__text">
+        <p class="cosmos__kicker">Astronomy Picture of the Day</p>
+        <h3 class="cosmos__title" id="cosmos-title">—</h3>
+        <p class="cosmos__body" id="cosmos-body">A photograph from somewhere very far away is being collected.</p>
+        <p class="cosmos__credit" id="cosmos-credit">© NASA / APOD</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── § 04 — POSTSCRIPT (FIELD NOTE) ───────── -->
+  <section class="section postscript" id="postscript">
+    <header class="section__head">
+      <span class="section__num">§ 04</span>
+      <span class="section__rule"></span>
+      <span class="section__label">Postscript</span>
+      <span class="section__date">A field note for the day</span>
+    </header>
+
+    <blockquote class="postscript__note">
+      <p id="ps-text">A note is being composed.</p>
+      <footer>— Field journal, <span id="ps-loc">—</span></footer>
+    </blockquote>
+
+    <div class="postscript__sig">
+      <span>Set in Fraunces &amp; JetBrains Mono.</span>
+      <span>Page rewritten <span id="ps-time">—</span>.</span>
+    </div>
+  </section>
+
+  <!-- ───────── COLOPHON / FOOTER ───────── -->
+  <footer class="colophon">
+    <div class="colophon__rule"></div>
+    <div class="colophon__grid">
+      <div class="colophon__block">
+        <p class="colophon__name">OBSERVATORY</p>
+        <p class="colophon__tag">A daily almanac for one window. Vol. 01.</p>
+      </div>
+      <div class="colophon__block">
+        <p class="colophon__h">Sources</p>
+        <ul>
+          <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> — weather</li>
+          <li><a href="https://api.artic.edu" target="_blank" rel="noopener">Art Institute of Chicago</a> — paintings</li>
+          <li><a href="https://apod.nasa.gov" target="_blank" rel="noopener">NASA APOD</a> — cosmos</li>
+        </ul>
+      </div>
+      <div class="colophon__block">
+        <p class="colophon__h">Materials</p>
+        <ul>
+          <li>HTML, CSS, hand-rolled procedural noise</li>
+          <li>Fraunces &amp; JetBrains Mono via Google Fonts</li>
+          <li>No build step. No tracking. No sign-in.</li>
+        </ul>
+      </div>
+      <div class="colophon__block">
+        <p class="colophon__h">Made by</p>
+        <p>Felix &mdash; <span id="copy-year">—</span></p>
+        <p class="colophon__small">Source on <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </div>
+    <p class="colophon__fine">No data leaves your browser. Your location, if shared, is used in-page only.</p>
+  </footer>
+
+  <!-- live-region for status -->
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
