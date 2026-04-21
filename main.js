@@ -874,6 +874,14 @@ class Observatory {
   reveal() {
     document.body.classList.remove("is-loading");
     document.body.classList.add("is-loaded");
+    const c = document.getElementById("curtain");
+    if (c) {
+      c.style.transition = "transform 1s, opacity .6s";
+      c.style.opacity = "0";
+      c.style.transform = "translateY(-100%)";
+      c.style.pointerEvents = "none";
+      setTimeout(() => c.remove(), 1200);
+    }
   }
 
   initScrollReveals() {
