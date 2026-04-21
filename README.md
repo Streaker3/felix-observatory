@@ -2,7 +2,7 @@
 
 A daily almanac for one window. Today's weather becomes a palette; the palette finds a painting; tonight's cosmos arrives as a postscript.
 
-Live: **https://FELIX_GITHUB_USER.github.io/felix-observatory/** &nbsp;·&nbsp; no build step &nbsp;·&nbsp; no sign-in &nbsp;·&nbsp; no backend
+Live: **https://Streaker3.github.io/felix-observatory/** &nbsp;·&nbsp; no build step &nbsp;·&nbsp; no sign-in &nbsp;·&nbsp; no backend
 
 ---
 
