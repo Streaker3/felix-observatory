@@ -4,3 +4,5 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+_server.command
+_gh-status.txt
